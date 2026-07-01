@@ -1,0 +1,40 @@
+<!-- confirmation.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Confirmation</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .confirmation { background: #f5f5f5; padding: 20px; border-radius: 8px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Registration Confirmation</h1>
+    <div class="confirmation" id="confirmation-details">
+       
+    </div>
+    <a href="events.html" class="btn">Back to Events</a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registrationData = JSON.parse(sessionStorage.getItem('registrationData'));
+            if (!registrationData) {
+                window.location.href = 'events.html';
+                return;
+            }
+
+          
+            const confirmationDiv = document.getElementById('confirmation-details');
+            confirmationDiv.innerHTML = `
+                <h2>Thank you, ${registrationData.name}!</h2>
+                <p>Your registration has been received.</p>
+                <p>A confirmation email has been sent to ${registrationData.email}.</p>
+                <p>Your participant ID is: ${registrationData.participantId}</p>
+            `;
+
+          
+            sessionStorage.removeItem('registrationData');
+        });
+    </script>
+</body>
+</html>

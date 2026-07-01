@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NaSCon 2025 - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff2e6;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1em;
+    }
+
+    .form-box {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 400px;
+      overflow: hidden;
+    }
+
+    .form-header {
+      background: linear-gradient(to right, #f06666, #f6aa65);
+      padding: 1.2em;
+      text-align: center;
+      color: white;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    .login-note {
+      background-color: #ffe5b4;
+      padding: 1em;
+      font-size: 0.95em;
+      text-align: center;
+      color: #a94442;
+    }
+
+    .role-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 1em;
+    }
+
+    .role-buttons button {
+      padding: 0.6em 1em;
+      font-size: 1em;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #f6aa65;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    .role-buttons button:hover {
+      background: #f06666;
+    }
+
+    form {
+      padding: 2em;
+      display: none;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 0.5em;
+      font-size: 1.1em;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      padding: 0.7em;
+      margin-bottom: 1.5em;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+
+    button[type="submit"] {
+      padding: 0.9em;
+      background: #f06666;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background: #e55a5a;
+    }
+
+    @media (max-width: 450px) {
+      .form-box {
+        width: 90%;
+      }
+    }
+
+    footer {
+      background: linear-gradient(to right, #ee8484, #e6de99);
+      padding: 2em 1em 0;
+      color: #fff;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+      margin: 1em;
+    }
+
+    .footer-col img {
+      max-width: 100px;
+      margin-bottom: 0.5em;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 0.5em;
+    }
+
+    .footer-col p,
+    .footer-col a,
+    .footer-col li {
+      margin-bottom: 0.3em;
+    }
+
+    .footer-col a {
+      color: #fff;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-col ul li {
+      font-size: 1.1em;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+    }
+
+    .footer-col ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      background: #d66a6a;
+      color: #fff;
+      padding: 1em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    .social-icons a {
+      margin-left: 0.5em;
+      display: inline-block;
+    }
+
+    .social-icons img {
+      width: 24px;
+      height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-box">
+      <div class="form-header">
+        <img src="logo.png" alt="NaSCon Logo" style="height: 100px; width:150px; vertical-align: middle; margin-right: 10px;">
+      </div>
+      <div class="login-note">
+        Login is only required for Admins, Judges, and Event Organizers.
+      </div>
+
+      <div class="role-buttons">
+        <button onclick="handleRole('participant')">Participant</button>
+        <button onclick="handleRole('observer')">Observer</button>
+        <button onclick="handleRole('sponsor')">Sponsor</button>
+        <button onclick="handleRole('admin')">Admin</button>
+        <button onclick="handleRole('judge')">Judge</button>
+        <button onclick="handleRole('organizer')">Event Organizer</button>
+      </div>
+
+      <form id="loginForm">
+        <input type="hidden" id="selectedRole" name="role">
+        <label for="email">Email/User ID</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email or ID" required>
+
+        <label for="pass">Password</label>
+        <input type="password" id="pass" name="pass" placeholder="Enter your password" required>
+
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Reach Out</h3>
+        <p>We'd be glad to hear from you!</p>
+        <p>info@nascon.com.pk</p>
+        <p>051-111-128-128</p>
+        <p>For any website related query</p>
+        <p>web-support@nascon.com.pk</p>
+      </div>
+      <div class="footer-col">
+        <h3>Navigate</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="https://nu.edu.pk/">FAST-NUCES Website</a></li>
+          <li><a href="https://www.canva.com/design/DAGdeHt52Qo/amsP9ldghh8ael-7VKyn-w/view">Information Booklet</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Become a Sponsor</h3>
+        <p>To become an official sponsor for NaSCon'25, please give us some information and we will reach you out.</p>
+        <a href="sponsors.html" class="bn">Become a Sponsor</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; NaSCon 2025. All Rights Reserved.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/fast.nascon/"><img src="fbk.png" alt="Facebook"></a>
+        <a href="https://www.youtube.com/@nascon5634"><img src="youtube.png" alt="Youtube"></a>
+        <a href="https://www.instagram.com/nascon_fast/"><img src="instagram.png" alt="Instagram"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleRole(role) {
+      if (role === 'participant') {
+        window.location.href = 'events.html';
+      } else if (role === 'observer') {
+        window.location.href = 'home.html';
+      } else if (role === 'sponsor') {
+        window.location.href = 'sponsors.html';
+      } else {
+        // Show login form
+        document.getElementById('selectedRole').value = role;
+        document.getElementById('loginForm').style.display = 'flex';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function (event) {
+      event.preventDefault();
+      const role = document.getElementById('selectedRole').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('pass').value;
+
+      if (!email || !password) {
+        alert('Please enter both email and password.');
+        return;
+      }
+
+      try {
+        const response = await fetch('/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password, role })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          window.location.href = data.redirect;
+        } else {
+          alert(data.message || 'Login failed. Please check your credentials.');
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        alert('An error occurred during login. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>

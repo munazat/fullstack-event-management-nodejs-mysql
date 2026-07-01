@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NaSCon 2025 - Events</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Reset and base styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        a {
+            color: #62009b;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f5eaa2;
+            color: #333;
+            padding: 0.6em 1.2em;
+            border-radius: 4px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #eb9393;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #333;
+            margin-bottom: 0.5em;
+        }
+
+        nav {
+            background: linear-gradient(to right, #f5eaa2, #eb9393), url('images/nav-background.jpg') no-repeat center;
+            background-size: cover;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1em;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav li {
+            margin-left: 1em;
+        }
+
+        nav a {
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav a.register-now {
+            background: #fff;
+            color: #c85a5a;
+            padding: 0.5em 1em;
+            border-radius: 4px;
+        }
+
+        nav a.register-now:hover {
+            background: #ddd;
+        }
+
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1em;
+        }
+
+        section {
+            margin-bottom: 2em;
+        }
+
+        section h2 {
+            border-bottom: 2px solid #62009b;
+            padding-bottom: 0.5em;
+            margin-bottom: 1em;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1em;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: calc(33.333% - 1em);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        .card-content {
+            padding: 1em;
+        }
+
+        .card-content h3 {
+            margin-top: 0;
+            color: #62009b;
+        }
+
+        .card-content p {
+            margin: 0.5em 0;
+            color: #666;
+        }
+
+        .event-details {
+            margin-top: 1em;
+            padding-top: 1em;
+            border-top: 1px solid #eee;
+        }
+
+        .event-details span {
+            display: block;
+            margin-bottom: 0.3em;
+            font-size: 0.9em;
+        }
+
+        .event-details .fee {
+            color: #c85a5a;
+            font-weight: bold;
+        }
+
+        .event-details .rules {
+            font-style: italic;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: calc(50% - 1em);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                width: 100%;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav li {
+                margin: 0.5em 0 0 0;
+            }
+
+            nav a.register-now {
+                padding: 0.4em 0.8em;
+            }
+        }
+
+        /* Footer styles */
+        footer {
+            background: linear-gradient(to right, rgb(223, 228, 173), rgb(246, 161, 161));
+            padding: 2em 1em 0;
+            color: rgb(30, 28, 28);
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-col {
+            flex: 1 1 200px;
+            margin: 1em;
+        }
+
+        .footer-col img {
+            max-width: 100px;
+            margin-bottom: 0.5em;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 0.5em;
+        }
+
+        .footer-col p,
+        .footer-col a,
+        .footer-col li {
+            margin-bottom: 0.3em;
+        }
+
+        .footer-col a {
+            color: #333;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+        }
+
+        .footer-col ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            background: #ee8484;
+            color: #292626;
+            padding: 1em;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 0, 0, 0, 0
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        .social-icons a {
+            margin-left: 0.5em;
+            display: inline-block;
+        }
+
+        .social-icons img {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <img src="logo.png" alt="NaSCon Logo" style="width:80px; height:auto;">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="sponsors.html">Sponsors</a></li>
+            <li><a href="register.html" class="register-now">Register Now</a></li>
+            <li><a href="accomodation.html">Accomodation</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+    </nav>
+
+    <nav class="event-nav">
+        <ul>
+            <li><a href="#tech-events">Tech Events</a></li>
+            <li><a href="#business-events">Business</a></li>
+            <li><a href="#general-events">General</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <h1>NaSCon 2025 Events</h1>
+
+        <!-- Tech Events Section -->
+        <section id="tech-events">
+            <h2>Tech Events</h2>
+            <div class="cards">
+                <!-- AI Hackathon -->
+                <div class="card">
+                    <img src="ce1.png" alt="AI Hackathon">
+                    <div class="card-content">
+                        <h3>AI Hackathon</h3>
+                        <p>Innovate, Compete, Dominate! Join a high-energy AI competition where innovators tackle real-world challenges...</p>
+                        <div class="event-details">
+                            <span class="category">Category: Artificial Intelligence</span>
+                            <span class="rounds">Rounds: 1</span>
+                            <span class="max-participants">Max Participants: 4</span>
+                            <span class="fee">Fee: Rs. 3000</span>
+                            <span class="rules">Rules: No external material allowed</span>
+                        </div>
+                        <a href="register.html?id=1" class="btn">Register Now</a>
+                    </div>
+                </div>
+
+                <!-- Genie Masterpiece -->
+                <div class="card">
+                    <img src="ce2.png" alt="Genie Masterpiece">
+                    <div class="card-content">
+                        <h3>Genie Masterpiece</h3>
+                        <p>Unleash your creativity with Generative AI! In this AI Art Challenge, participants use AI-powered tools...</p>
+                        <div class="event-details">
+                            <span class="category">Category: Artificial Intelligence</span>
+                            <span class="rounds">Rounds: 2</span>
+                            <span class="max-participants">Max Participants: 3</span>
+                            <span class="fee">Fee: Rs. 2500</span>
+                            <span class="rules">Rules: Strict time limit</span>
+                        </div>
+                        <a href="register.html?id=2" class="btn">Register Now</a>
+                    </div>
+                </div>
+
+                <!-- Big Data Quest -->
+                <div class="card">
+                    <img src="ce3.png" alt="Big Data Quest">
+                    <div class="card-content">
+                        <h3>Big Data Quest</h3>
+                        <p>Dive deep into data in this hands-on, interactive challenge! Explore a massive dataset, tackle engaging challenges...</p>
+                        <div class="event-details">
+                            <span class="category">Category: Data Science</span>
+                            <span class="rounds">Rounds: 1</span>
+                            <span class="max-participants">Max Participants: 3</span>
+                            <span class="fee">Fee: Rs. 2500</span>
+                            <span class="rules">Rules: No phones allowed</span>
+                        </div>
+                        <a href="register.html?id=3" class="btn">Register Now</a>
+                    </div>
+                </div>
+
+                <!-- Web Development -->
+                <div class="card">
+                    <img src="ce4.png" alt="Web Development">
+                    <div class="card-content">
+                        <h3>Web Development</h3>
+                        <p>Web Dev simulates real-world scenarios in an intensive 6-hour competition where participants develop web-based solutions...</p>
+                        <div class="event-details">
+                            <span class="category">Category: Computer Science</span>
+                            <span class="rounds">Rounds: 1</span>
+                            <span class="max-participants">Max Participants: 3</span>
+                            <span class="fee">Fee: Rs. 3500</span>
+                            <span class="rules">Rules: Bring own laptops, no internet allowed</span>
+                        </div>
+                        <a href="register.html?id=4" class="btn">Register Now</a>
+                    </div>
+                </div>
+
+                <!-- App Development -->
+                <div class="card">
+                    <img src="ce5.png" alt="App Development">
+                    <div class="card-content">
+                        <h3>App Development</h3>
+                        <p>This competition encourages participants to build functional, creative, and impactful mobile solutions under pressure...</p>
+                        <div class="event-details">
+                            <span class="category">Category: Computer Science</span>
+                            <span class="rounds">Rounds: 1</span>
+                            <span class="max-participants">Max Participants: 3</span>
+                            <span class="fee">Fee: Rs. 3500</span>
+                            <span class="rules">Rules: No external material allowed</span>
+                        </div>
+                        <a href="register.html?id=5" class="btn">Register Now</a>
+                    </div>
+                </div>
+
+                <!-- Speed Programming -->
+                <div class="card">
+                    <img src="ce6.png" alt="Speed Programming">
+                    <div class="card-content">
+                        <h3>Speed Programming</h3>
+                        <p>Speed Programming is a fast-paced battle of logic, speed, and accuracy. Compete solo or in a team to solve coding puzzles...</p>
+                        <div class="event-details">
+                            <span class="category">Category: Data Science</span>
+                            <span class="rounds">Rounds: 4</span>
+                            <span class="max-participants">Max Participants: 3</span>
+                            <span class="fee">Fee: Rs. 2500</span>
+                            <span class="rules">Rules: No use of phones or internet</span>
+                        </div>
+                        <a href="register.html?id=6" class="btn">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Events Section -->
+        <section id="business-events">
+            <h2>Business Events</h2>
+            <div class="cards">
+                <!-- Entrepreneurial Venture -->
+                <div class="card">
+                    <img src="be1.png" alt="Entrepreneurial Venture">
+                    <div class="card-content">
+                        <h3>Entrepreneurial Venture</h3>
+                        <p>Build. Pitch. Succeed! Got a game-changing business idea? Turn it into reality in the Entrepreneurial Venture competition...</p>
+                        <div class="event-details">
+                            <span class="category">Category: Business</span>
+                            <span class="rounds">Rounds: 3</span>
+                            <span class="max-participants">Max Participants: 6</span>
+                            <span class="fee">Fee: Rs. 7000</span>
+                            <span class="rules">Rules: Follow instructions of supervisor, no devices allowed</span>
+                        </div>
+                        <a href="register.html?id=7" class="btn">Register Now</a>
+                    </div>
+                </div>
+
+                <!-- Scavenger Hunt -->
+                <div class="card">
+                    <img src="be2.png" alt="Scavenger Hunt">
+                    <div class="card-content">
+                        <h3>Scavenger Hunt</h3>
+                        <p>Adventure meets strategy in the Business Scavenger Hunt! Journey through the thrilling world of commerce and innovation...</p>
+                        <div class="event-details">
+                            <span class="category">Category: Business</span>
+                            <span class="rounds">Rounds: 6</span>
+                            <span class="max-participants">Max Participants: 5</span>
+                            <span class="fee">Fee: Rs. 3500</span>
+                            <span class="rules">Rules: No devices allowed</span>
+                        </div>
+                        <a href="register.html?id=8" class="btn">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- General Events Section -->
+        <section id="general-events">
+            <h2>General Events</h2>
+            <div class="cards">
+                <!-- Battle of the Bands -->
+                <div class="card">
+                    <img src="ge1.png" alt="Battle of the Bands">
+                    <div class="card-content">
+                        <h3>Battle of the Bands</h3>
+                        <p>Where music takes over! NaSCon's most electrifying showdown is back—Battle of the Bands brings top local and university bands...</p>
+                        <div class="event-details">
+                            <span class="category">Category: General</span>
+                            <span class="rounds">Rounds: 3</span>
+                            <span class="max-participants">Max Participants: 8</span>
+                            <span class="fee">Fee: Rs. 6000</span>
+                            <span class="rules">Rules: Bring own equipment</span>
+                        </div>
+                        <a href="/register.html?id=9" class="btn">Register Now</a>
+                    </div>
+                </div>
+
+                <!-- Devil's Lair -->
+                <div class="card">
+                    <img src="ge2.png" alt="Devil's Lair">
+                    <div class="card-content">
+                        <h3>Devil's Lair</h3>
+                        <p>Step into Devil's Lair, the ultimate escape room experience. Solve intricate puzzles, uncover hidden clues, and race against the clock...</p>
+                        <div class="event-details">
+                            <span class="category">Category: General</span>
+                            <span class="rounds">Rounds: 5</span>
+                            <span class="max-participants">Max Participants: 6</span>
+                            <span class="fee">Fee: Rs. 2500</span>
+                            <span class="rules">Rules: No external material allowed</span>
+                        </div>
+                      
+                      <a href="register.html" class="btn">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Reach Out</h3>
+                <p>We'd be glad to hear from you!</p>
+                <p>info@nascon.com.pk</p>
+                <p>051-111-128-128</p>
+                <p>For any website related query</p>
+                <p>web-support@nascon.com.pk</p>
+            </div>
+            <div class="footer-col">
+                <h3>Navigate</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="sponsors.html">Sponsors</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="https://nu.edu.pk/">FAST-NUCES Website</a></li>
+                    <li><a href="https://www.canva.com/design/DAGdeHt52Qo/amsP9ldghh8ael-7VKyn-w/view?utm_content=DAGdeHt52Qo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hdc08fbc9c3">Information Booklet</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Become a Sponsor</h3>
+                <p>To become an official sponsor for NaSCon'25, please give us some information and we will reach you out.</p>
+                <a href="sponsors.html" class="btn">Become a Sponsor</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; NaSCon 2025. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/fast.nascon/"><img src="fbk.png" alt="Facebook"></a>
+                <a href="https://www.youtube.com/@nascon5634"><img src="youtube.png" alt="Youtube"></a>
+                <a href="https://www.instagram.com/nascon_fast/"><img src="instagram.png" alt="Instagram"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+     
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/api/events')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        // Group events by category
+                        const eventsByCategory = {
+                            'Tech Events': [],
+                            'Business Events': [],
+                            'General Events': []
+                        };
+    
+                        data.data.forEach(event => {
+                            if (event.category.includes('Artificial Intelligence') || 
+                                event.category.includes('Data Science') || 
+                                event.category.includes('Computer Science')) {
+                                eventsByCategory['Tech Events'].push(event);
+                            } else if (event.category.includes('Business')) {
+                                eventsByCategory['Business Events'].push(event);
+                            } else {
+                                eventsByCategory['General Events'].push(event);
+                            }
+                        });
+    
+                        // Render events in their respective sections
+                        renderEvents('tech-events', eventsByCategory['Tech Events']);
+                        renderEvents('business-events', eventsByCategory['Business Events']);
+                        renderEvents('general-events', eventsByCategory['General Events']);
+                    } else {
+                        console.error('Failed to load events:', data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching events:', error);
+                });
+    
+            // Function to render events in a section
+            function renderEvents(sectionId, events) {
+                const section = document.getElementById(sectionId);
+                if (!section) return;
+    
+                const cardsContainer = section.querySelector('.cards');
+                if (!cardsContainer) return;
+    
+                // Clear existing static content
+                cardsContainer.innerHTML = '';
+    
+                // Create cards for each event
+                events.forEach(event => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <img src="${getEventImage(event.event_id)}" alt="${event.name}">
+                        <div class="card-content">
+                            <h3>${event.name}</h3>
+                            <p>${event.e_description.substring(0, 100)}...</p>
+                            <div class="event-details">
+                                <span class="category">Category: ${event.category}</span>
+                                <span class="rounds">Rounds: ${event.e_round}</span>
+                                <span class="max-participants">Max Participants: ${event.max_participants}</span>
+                                <span class="fee">Fee: Rs. ${event.fee}</span>
+                                <span class="rules">Rules: ${event.rules.substring(0, 30)}...</span>
+                            </div>
+                            <a href="register.html?id=${event.event_id}" class="btn">Register Now</a>
+                        </div>
+                    `;
+                    cardsContainer.appendChild(card);
+                });
+            }
+    
+            // Helper function to get appropriate image for event
+            function getEventImage(eventId) {
+                const techImages = ['ce1.png', 'ce2.png', 'ce3.png', 'ce4.png', 'ce5.png', 'ce6.png'];
+                const businessImages = ['be1.png', 'be2.png'];
+                const generalImages = ['ge1.png', 'ge2.png'];
+                
+                if (eventId <= 6) return techImages[eventId - 1] || 'ce1.png';
+                if (eventId <= 8) return businessImages[eventId - 7] || 'be1.png';
+                return generalImages[eventId - 9] || 'ge1.png';
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NaSCon 2025 - Reports Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        nav {
+            background: linear-gradient(to right, #f5eaa2, #eb9393);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1em;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav li {
+            margin-left: 1em;
+        }
+
+        nav a {
+            color: #333;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 0.5em;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 120px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #fff;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            padding: 20px 0;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar-header h2 {
+            color: #62009b;
+            font-size: 1.2em;
+        }
+
+        .report-categories {
+            padding: 10px 0;
+        }
+
+        .category {
+            margin-bottom: 5px;
+        }
+
+        .category-title {
+            padding: 10px 20px;
+            background-color: #f8f8f8;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-title:hover {
+            background-color: #f0f0f0;
+        }
+
+        .report-items {
+            padding-left: 20px;
+            display: none;
+        }
+
+        .report-item {
+            padding: 8px 15px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .report-item:hover {
+            background-color: #f5f5f5;
+            border-left: 3px solid #62009b;
+        }
+
+        .report-item.active {
+            background-color: #f0e6ff;
+            border-left: 3px solid #62009b;
+            font-weight: bold;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #62009b;
+        }
+
+        .report-title {
+            color: #62009b;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .refresh-btn {
+            background-color: #f5eaa2;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .refresh-btn:hover {
+            background-color: #eb9393;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        .report-table th {
+            background-color: #62009b;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+        }
+
+        .report-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .report-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .report-table tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        .table-container {
+            max-height: 600px;
+            overflow-y: auto;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+            color: #666;
+        }
+
+        .error-message {
+            color: #d9534f;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        footer {
+            background: linear-gradient(to right, rgb(223, 228, 173), rgb(246, 161, 161));
+            padding: 2em 1em 0;
+            color: rgb(30, 28, 28);
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-col {
+            flex: 1 1 200px;
+            margin: 1em;
+        }
+
+        .footer-col img {
+            max-width: 100px;
+            margin-bottom: 0.5em;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 0.5em;
+        }
+
+        .footer-col p,
+        .footer-col a,
+        .footer-col li {
+            margin-bottom: 0.3em;
+        }
+
+        .footer-col a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-bottom {
+            background: #ee8484;
+            color: #292626;
+            padding: 1em;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+        }
+
+        .social-icons img {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <img src="logo.png" alt="NaSCon Logo" style="width:80px; height:auto;">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="sponsors.html">Sponsors</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="accomodation.html">Accomodation</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Reports Dashboard</h2>
+            </div>
+            
+            <div class="report-categories">
+                <div class="category">
+                    <div class="category-title">
+                        <span>Event Reports</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="report-items">
+                        <div class="report-item active" data-report="event-participation">Participation Summary</div>
+                        <div class="report-item" data-report="top-events">Top Events</div>
+                        <div class="report-item" data-report="category-participation">By Category</div>
+                        <div class="report-item" data-report="all-events">All Events</div>
+                    </div>
+                </div>
+                
+                <div class="category">
+                    <div class="category-title">
+                        <span>Participant Reports</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="report-items">
+                        <div class="report-item" data-report="participant-details">Participant Details</div>
+                        <div class="report-item" data-report="all-participants">All Participants</div>
+                    </div>
+                </div>
+                
+                <div class="category">
+                    <div class="category-title">
+                        <span>Sponsorship Reports</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="report-items">
+                        <div class="report-item" data-report="sponsor-summary">Sponsor Summary</div>
+                        <div class="report-item" data-report="sponsor-payments">Payment Details</div>
+                        <div class="report-item" data-report="sponsor-categories">By Category</div>
+                        <div class="report-item" data-report="all-sponsors">All Sponsors</div>
+                    </div>
+                </div>
+                
+                <div class="category">
+                    <div class="category-title">
+                        <span>Accommodation Reports</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="report-items">
+                        <div class="report-item" data-report="accommodation-assignments">Participant Accommodations</div>
+                        <div class="report-item" data-report="all-accommodations">All Accommodations</div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <span>System Reports</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="report-items">
+                        <div class="report-item" data-report="all-organizers">All Organizers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="report-header">
+                <h1 class="report-title">Event Participation Summary</h1>
+                <div class="report-actions">
+                    <button class="refresh-btn" id="refresh-data">Refresh Data</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="report-table" id="report-table">
+                    <thead>
+                        <tr id="table-headers">
+                            <!-- Headers will be populated by JavaScript -->
+                        </tr>
+                    </thead>
+                    <tbody id="report-data">
+                        <!-- Data will be loaded here via JavaScript -->
+                    </tbody>
+                </table>
+                <div class="loading" id="loading-message">Loading report data...</div>
+                <div class="error-message" id="error-message" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <img src="logo.png" alt="NaSCon Logo">
+                <p>National Student Conference 2025</p>
+                <p>Bringing together the brightest minds in technology and innovation.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="register.html">Registration</a></li>
+                    <li><a href="sponsors.html">Sponsors</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>Email: info@nascon2025.edu</p>
+                <p>Phone: +92 300 1234567</p>
+                <p>Address: University Road, Karachi</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NaSCon. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#"><img src="facebook-icon.png" alt="Facebook"></a>
+                <a href="#"><img src="twitter-icon.png" alt="Twitter"></a>
+                <a href="#"><img src="instagram-icon.png" alt="Instagram"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Current active report
+        let currentReport = 'event-participation';
+        
+        // Toggle report categories
+        document.querySelectorAll('.category-title').forEach(title => {
+            title.addEventListener('click', () => {
+                const items = title.parentElement.querySelector('.report-items');
+                const arrow = title.querySelector('span:last-child');
+                
+                if (items.style.display === 'block') {
+                    items.style.display = 'none';
+                    arrow.textContent = '▼';
+                } else {
+                    items.style.display = 'block';
+                    arrow.textContent = '▲';
+                }
+            });
+        });
+        
+        // Handle report selection
+        document.querySelectorAll('.report-item').forEach(item => {
+            item.addEventListener('click', function() {
+
+                document.querySelectorAll('.report-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+             
+                this.classList.add('active');
+                
+ 
+                currentReport = this.getAttribute('data-report');
+                
+
+                const reportTitle = document.querySelector('.report-title');
+                reportTitle.textContent = this.textContent;
+                
+
+                loadReportData(currentReport);
+            });
+        });
+
+        document.getElementById('refresh-data').addEventListener('click', () => {
+            loadReportData(currentReport);
+        });
+        
+
+        async function loadReportData(reportType) {
+            const loadingMessage = document.getElementById('loading-message');
+            const errorMessage = document.getElementById('error-message');
+            const tableBody = document.getElementById('report-data');
+            const tableHeaders = document.getElementById('table-headers');
+            
+           
+            loadingMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+            tableBody.innerHTML = '';
+            tableHeaders.innerHTML = '';
+            
+            try {
+              
+                let endpoint = '';
+                switch(reportType) {
+                    case 'event-participation':
+                        endpoint = '/api/reports/event-participation';
+                        break;
+                    case 'top-events':
+                        endpoint = '/api/reports/top-events';
+                        break;
+                    case 'category-participation':
+                        endpoint = '/api/reports/category-participation';
+                        break;
+                    case 'participant-details':
+                        endpoint = '/api/reports/participant-details';
+                        break;
+                    case 'sponsor-summary':
+                        endpoint = '/api/sponsors';
+                        break;
+                    case 'sponsor-payments':
+                        endpoint = '/api/reports/sponsors-with-payments';
+                        break;
+                    case 'sponsor-categories':
+                        endpoint = '/api/reports/sponsors-by-category';
+                        break;
+                    case 'accommodation-assignments':
+                        endpoint = '/api/reports/accommodations';
+                        break;
+                    case 'all-events':
+                        endpoint = '/api/events';
+                        break;
+                    case 'all-participants':
+                        endpoint = '/api/participants';
+                        break;
+                    case 'all-sponsors':
+                        endpoint = '/api/sponsors';
+                        break;
+                    case 'all-accommodations':
+                        endpoint = '/api/accommodations';
+                        break;
+                    case 'all-organizers':
+                        endpoint = '/api/organizers';
+                        break;
+                    default:
+                        endpoint = '/api/reports/event-participation';
+                }
+                
+                const response = await fetch(endpoint);
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.error || `Server returned ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+         
+                let data = Array.isArray(result) ? result : (result.data || []);
+                
+                if (!Array.isArray(data) || data.length === 0) {
+                    loadingMessage.textContent = 'No data available for this report';
+                    return;
+                }
+      
+                const headers = Object.keys(data[0]);
+                tableHeaders.innerHTML = headers.map(header => 
+                    `<th>${header.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</th>`
+                ).join('');
+                
+                tableBody.innerHTML = data.map(row => {
+                    return `<tr>${
+                        headers.map(header => {
+                            let value = row[header];
+                            // Format dates if needed
+                            if (value && (value instanceof Date || 
+                                (typeof value === 'string' && value.match(/\d{4}-\d{2}-\d{2}/)))) {
+                                try {
+                                    value = new Date(value).toLocaleDateString();
+                                } catch (e) {
+                                    // If date parsing fails, keep original value
+                                }
+                            }
+                            if (header.toLowerCase().includes('fee') || 
+                                header.toLowerCase().includes('amount') || 
+                                header.toLowerCase().includes('budget') || 
+                                header.toLowerCase().includes('price')) {
+                                if (typeof value === 'number') {
+                                    value = 'Rs. ' + value.toLocaleString();
+                                } else if (typeof value === 'string' && value.startsWith('Rs.')) {
+                                    // Already formatted
+                                } else if (typeof value === 'string' && value.match(/^\d+$/)) {
+                                    value = 'Rs. ' + parseInt(value).toLocaleString();
+                                }
+                            }
+                            // Handle null/undefined
+                            if (value === null || value === undefined) {
+                                value = '-';
+                            }
+                            return `<td>${value}</td>`;
+                        }).join('')
+                    }</tr>`;
+                }).join('');
+                
+                // Hide loading message
+                loadingMessage.style.display = 'none';
+                
+            } catch (error) {
+                console.error('Error loading report:', error);
+                loadingMessage.style.display = 'none';
+                errorMessage.textContent = `Error loading report: ${error.message}`;
+                errorMessage.style.display = 'block';
+            }
+        }
+        
+
+        document.querySelector('.category .report-items').style.display = 'block';
+        document.querySelector('.category .category-title span:last-child').textContent = '▲';
+        loadReportData(currentReport);
+    </script>
+</body>
+</html>

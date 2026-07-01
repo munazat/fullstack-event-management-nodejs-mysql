@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>NaSCon Sponsors</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the amazing sponsors who support NaSCon 2025.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --primary: #f5eaa2;
+      --secondary: #eb9393;
+      --dark: #2c3e50;
+      --light: #f8f9fa;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fefefe;
+    }
+
+    nav {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1em 2em;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav img {
+      height: 60px;
+      transition: transform 0.3s;
+    }
+
+    nav img:hover {
+      transform: scale(1.05);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav li {
+      margin-left: 1.5em;
+    }
+
+    nav a {
+      color: var(--dark);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.5em 0;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--dark);
+      transition: width 0.3s;
+    }
+
+    nav a:hover:after {
+      width: 100%;
+    }
+
+    nav a.register-now {
+      background: #fff;
+      color: #c85a5a;
+      padding: 0.5em 1.5em;
+      border-radius: 30px;
+      font-weight: 700;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+    }
+
+    nav a.register-now:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    header {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)),
+        url('images/sponsor-banner.jpg') no-repeat center center/cover;
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 0 2em;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 1em auto;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    main {
+      padding: 4em 2em;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .intro-section {
+      text-align: center;
+      margin-bottom: 4em;
+    }
+
+    .intro-section h2 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 1em;
+      position: relative;
+      display: inline-block;
+    }
+
+    .intro-section h2:after {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 3px;
+      bottom: -10px;
+      left: 25%;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+    }
+
+    .intro-section p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto 2em;
+      color: #555;
+    }
+
+    .packages-section {
+      margin-bottom: 4em;
+    }
+
+    .packages-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2em;
+      margin-top: 3em;
+    }
+
+    .package-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 280px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .package-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .package-header {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: var(--dark);
+      padding: 1.5em;
+      text-align: center;
+    }
+
+    .package-header h3 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .package-header .price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0.5em 0 0;
+    }
+
+    .package-body {
+      padding: 1.5em;
+    }
+
+    .package-body ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .package-body li {
+      padding: 0.5em 0;
+      position: relative;
+      padding-left: 1.5em;
+    }
+
+    .package-body li:before {
+      content: '✓';
+      color: #4CAF50;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .sponsor-category {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+
+    .sponsor-category h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 1.5em;
+      position: relative;
+    }
+
+    .sponsor-category h2:after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 3px;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+    }
+
+    .sponsor-pics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2em;
+      margin-top: 2em;
+    }
+
+    .sponsor-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      padding: 1.5em;
+      width: 200px;
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sponsor-card:hover {
+      transform: scale(1.05);
+    }
+
+    .sponsor-card img {
+      width: 100%;
+      height: auto;
+      max-height: 120px;
+      object-fit: contain;
+      margin-bottom: 1em;
+    }
+
+    .bn {
+      display: inline-block;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: var(--dark);
+      padding: 0.8em 2em;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+      margin: 2em auto;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border: none;
+      cursor: pointer;
+    }
+
+    .bn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+
+    footer {
+      background: linear-gradient(to right, rgb(223, 228, 173), rgb(246, 161, 161));
+      padding: 2em 1em 0;
+      color: rgb(30, 28, 28);
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+      margin: 1em;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 0.5em;
+    }
+
+    .footer-col p,
+    .footer-col a,
+    .footer-col li {
+      margin-bottom: 0.3em;
+    }
+
+    .footer-col a {
+      color: #333;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-bottom {
+      background: #ee8484;
+      color: #292626;
+      padding: 1em;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    .social-icons a {
+      margin-left: 0.5em;
+      display: inline-block;
+    }
+
+    .social-icons img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .sponsor-pics img {
+      width: 180px;
+      height: 120px;
+      object-fit: contain;
+      margin: 10px;
+      background: #f5f5f5;
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+
+      nav {
+        flex-direction: column;
+        padding: 1em;
+      }
+
+      nav ul {
+        margin-top: 1em;
+      }
+
+      nav li {
+        margin: 0 0.5em;
+      }
+
+      .package-card {
+        width: 100%;
+        max-width: 350px;
+      }
+
+      .footer-col {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <img src="logo.png" alt="NaSCon Logo">
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="register.html" class="register-now">Register Now</a></li>
+      <li><a href="accomodation.html">Accommodation</a></li>
+      <li><a href="reports.html">Reprts</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Our Proud Sponsors</h1>
+    <p>NaSCon 2025 is made possible through the generous support of our sponsors. Their commitment helps us deliver an
+      exceptional conference experience.</p>
+  </header>
+
+  <main>
+    <section class="intro-section">
+      <h2>Sponsorship Opportunities</h2>
+      <p>Partner with NaSCon 2025 to gain visibility among Pakistan's brightest tech minds, showcase your brand, and
+        support the growth of the student community. Explore our sponsorship packages below.</p>
+    </section>
+
+    <section class="packages-section">
+      <div class="packages-container">
+        <div class="package-card">
+          <div class="package-header">
+            <h3>Title Sponsor</h3>
+            <div class="price">$85,000</div>
+          </div>
+          <div class="package-body">
+            <ul>
+              <li>Exclusive naming rights</li>
+              <li>Keynote speaking opportunity</li>
+              <li>Prime logo placement</li>
+              <li>Full-page program ad</li>
+              <li>20 complimentary registrations</li>
+              <li>Dedicated exhibition space</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <h3>Gold Sponsors</h3>
+            <div class="price">$75,000</div>
+          </div>
+          <div class="package-body">
+            <ul>
+              <li>Premium logo placement</li>
+              <li>Session speaking opportunity</li>
+              <li>Half-page program ad</li>
+              <li>10 complimentary registrations</li>
+              <li>Exhibition space</li>
+              <li>Recognition in press releases</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <h3>Silver Sponsors</h3>
+            <div class="price">$50,000</div>
+          </div>
+          <div class="package-body">
+            <ul>
+              <li>Prominent logo display</li>
+              <li>Quarter-page program ad</li>
+              <li>5 complimentary registrations</li>
+              <li>Exhibition space</li>
+              <li>Social media recognition</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <h3>Media Partners</h3>
+            <div class="price">$25,000</div>
+          </div>
+          <div class="package-body">
+            <ul>
+              <li>Logo on promotional materials</li>
+              <li>Media coverage opportunities</li>
+              <li>2 complimentary registrations</li>
+              <li>Social media mentions</li>
+              <li>Press release inclusion</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sponsors-list">
+    
+    </section>
+
+    <a href="become-sponsor.html" class="bn">Become a Sponsor</a>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Reach Out</h3>
+        <p>We'd be glad to hear from you!</p>
+        <p>info@nascon.com.pk</p>
+        <p>051-111-128-128</p>
+        <p>For any website related query</p>
+        <p>web-support@nascon.com.pk</p>
+      </div>
+      <div class="footer-col">
+        <h3>Navigate</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="https://nu.edu.pk/">FAST-NUCES Website</a></li>
+          <li><a href="#">Information Booklet</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Become a Sponsor</h3>
+        <p>Want to support NaSCon'25? Fill out a form and our team will get in touch.</p>
+        <a href="become-sponsor.html" class="bn">Sponsor Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; NaSCon 2025. All Rights Reserved.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/fast.nascon/"><img src="fbk.png" alt="Facebook Icon"></a>
+        <a href="https://www.youtube.com/@nascon5634"><img src="youtube.png" alt="YouTube Icon"></a>
+        <a href="https://www.instagram.com/nascon_fast/"><img src="instagram.png" alt="Instagram Icon"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const sponsors = {
+      "Title Sponsor": [
+        '<img src="ts1.png" alt="Title Sponsor 1">',
+        '<img src="ts2.png" alt="Title Sponsor 2">'
+      ],
+      "Gold Sponsors": [
+        '<img src="gs1.png" alt="Gold Sponsor 1">',
+        '<img src="gs2.png" alt="Gold Sponsor 2">',
+        '<img src="gs3.png" alt="Gold Sponsor 3">'
+      ],
+      "Silver Sponsors": [
+        '<img src="ss1.png" alt="Silver Sponsor 1">',
+        '<img src="ss2.png" alt="Silver Sponsor 2">',
+        '<img src="ss3.png" alt="Silver Sponsor 3">'
+      ],
+      "Media Partners": [
+        '<img src="ms1.png" alt="Media Partner">'
+      ]
+    };
+
+    const sponsorList = document.getElementById("sponsors-list");
+
+    for (let category in sponsors) {
+      const section = document.createElement("section");
+      section.className = "sponsor-category";
+
+      const h2 = document.createElement("h2");
+      h2.textContent = category;
+      section.appendChild(h2);
+
+      const div = document.createElement("div");
+      div.className = "sponsor-pics";
+
+      
+      div.innerHTML = sponsors[category].join('');
+
+      section.appendChild(div);
+      sponsorList.appendChild(section);
+    }
+  </script>
+</body>
+
+</html>

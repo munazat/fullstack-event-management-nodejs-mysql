@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Become a Sponsor - NaSCon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fff8f0;
+      line-height: 1.6;
+    }
+
+    nav {
+      background: linear-gradient(to right, #f5eaa2, #eb9393);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1em 2em;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    nav img {
+      height: 50px;
+    }
+
+    nav a {
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 10px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .form-container {
+      max-width: 700px;
+      margin: 2em auto;
+      background: #fff;
+      padding: 2em 3em;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 1.5em;
+      font-size: 2em;
+    }
+
+    label {
+      display: block;
+      margin: 1.5em 0 0.5em 0;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 1em;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: border 0.3s;
+      box-sizing: border-box;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #f5eaa2;
+      outline: none;
+      box-shadow: 0 0 5px rgba(245, 234, 162, 0.5);
+    }
+
+    select {
+      height: 45px;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 1em;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #f5eaa2;
+      color: #333;
+      padding: 12px 25px;
+      margin: 2em 0 0 0;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: #e1d179;
+      transform: translateY(-2px);
+    }
+
+    .error-message {
+      color: #d32f2f;
+      font-size: 0.9em;
+      margin-top: -0.5em;
+      margin-bottom: 1em;
+    }
+
+    #loading {
+      text-align: center;
+      margin: 1em 0;
+      display: none;
+    }
+
+    #categoryDescription {
+      color: #666;
+      font-size: 0.9em;
+      margin-top: -0.5em;
+      margin-bottom: 1em;
+    }
+
+    .loading-spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #f5eaa2;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <img src="logo.png" alt="NaSCon Logo">
+    <div>
+      <a href="home.html">Home</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="register.html">Register</a>
+    </div>
+  </nav>
+
+  <div class="form-container">
+    <h1>Become a Sponsor</h1>
+
+    <div id="messageContainer"></div>
+
+    <form id="sponsorForm">
+      <label for="name">Organization Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Contact Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="phone">Contact Phone</label>
+      <input type="text" id="phone" name="phone">
+
+      <label for="category">Sponsorship Category</label>
+      <select id="category" name="category" required>
+        <option value="">Loading categories...</option>
+      </select>
+      <div id="categoryDescription"></div>
+
+      <label for="website">Website URL</label>
+      <input type="text" id="website" name="website">
+
+      <button type="submit" class="btn">Continue to Payment</button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const categorySelect = document.getElementById('category');
+        const form = document.getElementById('sponsorForm');
+        const messageContainer = document.getElementById('messageContainer');
+
+        // ====== 1. LOAD CATEGORIES ====== //
+        async function loadCategories() {
+            try {
+                showMessage('Loading categories...', 'info');
+                
+                const response = await fetch('http://localhost:3000/api/categories');
+                
+                if (!response.ok) {
+                    throw new Error(`Server returned ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (!result.success) {
+                    throw new Error(result.error || 'Failed to load categories');
+                }
+
+                populateCategories(result.data);
+                messageContainer.innerHTML = ''; 
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                showMessage(`Failed to load categories: ${error.message}`, 'error');
+            }
+        }
+
+        function populateCategories(categories) {
+            categorySelect.innerHTML = '<option value="">Select a category</option>';
+            
+            if (!categories || !Array.isArray(categories)) {
+                throw new Error('Invalid categories data');
+            }
+            
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat.category_id;
+                option.textContent = `${cat.category_name} ($${cat.category_amount})`;
+                categorySelect.appendChild(option);
+            });
+            
+            
+            categorySelect.addEventListener('change', function() {
+                const selected = categories.find(c => c.category_id == this.value);
+                document.getElementById('categoryDescription').textContent = 
+                    selected?.category_description || '';
+            });
+        }
+
+        // ====== 2. FORM SUBMISSION ====== //
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: form.name.value.trim(),
+                email: form.email.value.trim(),
+                phone: form.phone.value.trim(),
+                category: form.category.value,
+                website: form.website.value.trim()
+            };
+
+           
+            if (!formData.name || !formData.email || !formData.category) {
+                showMessage('Please fill all required fields', 'error');
+                return;
+            }
+
+            try {
+                showMessage('Submitting sponsor information...', 'info');
+                
+                const response = await fetch('http://localhost:3000/api/sponsors', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                
+                if (!response.ok || !result.success) {
+                    throw new Error(result.error || 'Submission failed');
+                }
+
+                window.location.href = `sponsor-payment.html?sponsorId=${result.sponsorId}`;
+            } catch (error) {
+                console.error('Submission error:', error);
+                showMessage(`Submission failed: ${error.message}`, 'error');
+            }
+        });
+
+        // ====== 3. HELPER FUNCTIONS ====== //
+        function showMessage(message, type = 'error') {
+            const colors = {
+                error: { bg: '#ffebee', text: '#c62828' },
+                success: { bg: '#e8f5e9', text: '#2e7d32' },
+                info: { bg: '#e3f2fd', text: '#1565c0' }
+            };
+            
+            messageContainer.innerHTML = `
+                <div style="
+                    padding: 12px;
+                    margin: 15px 0;
+                    border-radius: 4px;
+                    background: ${colors[type].bg};
+                    color: ${colors[type].text};
+                ">
+                    ${message}
+                    ${type === 'error' ? '<button onclick="window.location.reload()" style="margin-left:10px;padding:3px 8px;background:transparent;border:1px solid currentColor;color:inherit;cursor:pointer;">Retry</button>' : ''}
+                </div>
+            `;
+        }
+
+       
+        loadCategories();
+    });
+</script>
+</body>
+
+</html>

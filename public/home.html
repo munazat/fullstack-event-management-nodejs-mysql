@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>NaSCon 2025</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: linear-gradient(to right, rgb(223, 228, 173), rgb(246, 161, 161));
+      padding: 1em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav li {
+      margin-left: 1em;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    nav a.register-now {
+      background: #fff;
+      color: #e66c79;
+      padding: 0.5em 1em;
+      border-radius: 4px;
+    }
+
+    nav a.register-now:hover {
+      background: #dcdcdc;
+    }
+
+    header {
+      background: url('fast.webp') no-repeat center center/cover;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+
+    .bn {
+      display: inline-block;
+      background: #f5eaa2;
+      color: #333;
+      padding: 0.6em 1.2em;
+      border-radius: 4px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3em;
+    }
+
+    main {
+      padding: 3em 1.5em;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 2em;
+    }
+
+    .highlights-gallery {
+      display: grid;
+      justify-content: space-between;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin: 3em 1.5em;
+    }
+
+    .highlights-gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .h2 {
+      color: #e97586;
+    }
+
+
+    section h2 {
+      color: #e97586;
+      margin-bottom: 0.5em;
+    }
+
+    /* Image Gallery Section */
+    .vertical-gallery {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 2em 0;
+    }
+
+    .vertical-gallery img {
+      width: 32%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .stats-section {
+      text-align: center;
+      padding: 2rem;
+      background-color: #f5f5f5;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .stat h3 {
+      font-size: 2rem;
+      margin: 0;
+      color: #333;
+    }
+
+    .stat p {
+      margin: 0.5rem 0 0;
+      color: #777;
+    }
+
+
+    /* Footer styles */
+    footer {
+      background: linear-gradient(to right, rgb(223, 228, 173), rgb(246, 161, 161));
+      padding: 2em 1em 0;
+      color: rgb(30, 28, 28);
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+      margin: 1em;
+    }
+
+    .footer-col img {
+      max-width: 100px;
+      margin-bottom: 0.5em;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 0.5em;
+    }
+
+    .footer-col p,
+    .footer-col a,
+    .footer-col li {
+      margin-bottom: 0.3em;
+    }
+
+    .footer-col a {
+      color: #333;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+    }
+
+    .footer-col ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      background: #ee8484;
+      color: #292626;
+      padding: 1em;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 0, 0, 0, 0
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    .social-icons a {
+      margin-left: 0.5em;
+      display: inline-block;
+    }
+
+    .social-icons img {
+      width: 24px;
+      height: 24px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <img src="logo.png" alt="NaSCon Logo" style="width:80px; height:auto;">
+
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="register.html" class="register-now">Register Now</a></li>
+      <li><a href="accomodation.html">Accomodation</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div>
+      <h1>Welcome to NaSCon 2025</h1>
+      <p>The biggest student-run event in Pakistan</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>About NaSCon</h2>
+      <p>NaSCon is an annual tech and business extravaganza organized by FAST NUCES Islamabad.
+         It is one of Pakistan's biggest inter-university competitions attracting participants from all over the country.
+          It started as a small-scale technology-based competition and has now expanded into a national-level convention featuring diverse
+           challenges in tech, business and engineering.Each year, NaSCon expands with new and exciting competitions,
+            encouraging students to push their creative and analytical boundaries. It provides a dynamic platform for participants to showcase their skills,
+             collaborate with like-minded individuals, and experience the thrill of competitive excellence..</p>
+    </section>
+  </br>
+  
+    <div class="vertical-gallery">
+      <img src="img5.jpg" alt="Event Image 1">
+      <img src="img6.jpg" alt="Event Image 2">
+      <img src="img7.jpg" alt="Event Image 3">
+    </div>
+  </br>
+    <section>
+      <h2>What to Expect</h2>
+      <ul style="font-size: 1.3em;">
+        <li>Exciting Tech Events</li>
+        <li>Business Competitions</li>
+        <li>Gaming Tournaments</li>
+        <li>Inspiring Keynote Speeches</li>
+        <li>Networking Opportunities</li>
+      </ul>
+    </section>
+  </br>
+    <h2 style="color: #e97586;">Highlights</h2>
+
+    <div class="highlights-gallery">
+      <img src="img4.jpg" alt="Highlight 1">
+      <img src="img8.jpg" alt="Highlight 2">
+      <img src="img10.jpg" alt="Highlight 3">
+      <img src="img.jpg" alt="Highlight 4">
+
+      <img src="highl5.png" alt="Highlight 5">
+      <img src="highl6.png" alt="Highlight 6">
+      <img src="highl7.png" alt="Highlight 7">
+      <img src="highl8.png" alt="Highlight 8">
+
+      <img src="highl9.png" alt="Highlight 9">
+      <img src="highl10.png" alt="Highlight 10">
+      <img src="highl11.png" alt="Highlight 11">
+      <img src="highl12.png" alt="Highlight 12">
+    </div>
+  </br>
+    <section class="stats-section">
+      <h2>WE'VE DONE IT BEFORE</h2>
+      <div class="stats-container">
+        <div class="stat">
+          <h3>70+</h3>
+          <p>Events</p>
+        </div>
+        <div class="stat">
+          <h3>3M+</h3>
+          <p>Raised</p>
+        </div>
+        <div class="stat">
+          <h3>80+</h3>
+          <p>Institutes</p>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Reach Out</h3>
+        <p>We'd be glad to hear from you!</p>
+        <p>info@nascon.com.pk</p>
+        <p>051-111-128-128</p>
+        <p>For any website related query</p>
+        <p>web-support@nascon.com.pk</p>
+      </div>
+      <div class="footer-col">
+        <h3>Navigate</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="https://nu.edu.pk/">FAST-NUCES Website</a></li>
+          <li><a
+              href="https://www.canva.com/design/DAGdeHt52Qo/amsP9ldghh8ael-7VKyn-w/view?utm_content=DAGdeHt52Qo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hdc08fbc9c3">Information
+              Booklet</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Become a Sponsor</h3>
+        <p>To become an official sponsor for NaSCon'25, please give us some information and we will reach you
+          out.</p>
+        <a href="sponsors.html" class="bn">Become a Sponsor</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; NaSCon 2025. All Rights Reserved.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/fast.nascon/"><img src="fbk.png" alt="Facebook"></a>
+        <a href="https://www.youtube.com/@nascon5634"><img src="youtube.png" alt="Youtube"></a>
+        <a href="https://www.instagram.com/nascon_fast/"><img src="instagram.png" alt="Instagram"></a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

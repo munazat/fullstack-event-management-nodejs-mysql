@@ -1,0 +1,112 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 360px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.design div {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    animation: float 6s infinite ease-in-out;
+    z-index: 0;
+}
+
+.design div:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    left: -40px;
+}
+
+.design div:nth-child(2) {
+    width: 100px;
+    height: 100px;
+    bottom: -50px;
+    right: -50px;
+}
+
+.design div:nth-child(3) {
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    left: -30px;
+}
+
+.design div:nth-child(4) {
+    width: 50px;
+    height: 50px;
+    top: 20px;
+    right: -25px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.form {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.form h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.input-field:focus {
+    border-color: #74ebd5;
+    outline: none;
+    box-shadow: 0 0 5px #74ebd5;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #67d9cb, #8c9ff4);
+}

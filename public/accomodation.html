@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Accommodation - NaSCon 2025</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        form {
+            width: 400px;
+            background: #ffccbd;
+            padding: 1.5em;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8em;
+            margin-left: 0em;
+            /* Align form to left */
+        }
+
+        .input-field {
+            padding: 0.5em 0.8em;
+            border: 1px solid #ff6c6c;
+            border-radius: 5px;
+            font-size: 0.95em;
+            transition: border 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #f3ad92;
+            outline: none;
+            box-shadow: 0 0 0 2px #ffa865;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: linear-gradient(to right, rgb(223, 228, 173), rgb(246, 161, 161));
+            padding: 1em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            margin-left: 1em;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav a.register-now {
+            background: #fff;
+            color: #e66c79;
+            padding: 0.5em 1em;
+            border-radius: 4px;
+        }
+
+        nav a.register-now:hover {
+            background: #dcdcdc;
+        }
+
+
+
+        header {
+            background: url('acc.jfif') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3em;
+        }
+
+        main {
+            padding: 2em;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            margin-bottom: 2em;
+            font-size: x-large;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+        section h2 {
+            color: #fb7979;
+            margin-bottom: 0.5em;
+        }
+        .bn {
+            display: inline-block;
+            background: #f5eaa2;
+            color: #333;
+            padding: 0.6em 1.2em;
+            border-radius: 4px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        footer {
+            background: linear-gradient(#fb7979, #ffd5c3);
+            padding: 2em 1em 0;
+            color: #333;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .btn {
+            background-color: #ff7b7b;
+            color: white;
+            border: none;
+
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+
+            height: 50px;
+        }
+
+        .btn:hover {
+            background-color: #ffd8b5;
+        }
+
+        /* Footer styles */
+        footer {
+            background: linear-gradient(to right, rgb(223, 228, 173), rgb(246, 161, 161));
+            padding: 2em 1em 0;
+            color: rgb(30, 28, 28);
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-col {
+            flex: 1 1 200px;
+            margin: 1em;
+        }
+
+        .footer-col img {
+            max-width: 100px;
+            margin-bottom: 0.5em;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 0.5em;
+        }
+
+        .footer-col p,
+        .footer-col a,
+        .footer-col li {
+            margin-bottom: 0.3em;
+        }
+
+        .footer-col a {
+            color: #333;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+        }
+
+        .footer-col ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            background: #ee8484;
+            color: #292626;
+            padding: 1em;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 0, 0, 0, 0
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        .social-icons a {
+            margin-left: 0.5em;
+            display: inline-block;
+        }
+
+        .social-icons img {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+
+
+<body>
+    <nav>
+        <img src="logo.png" alt="NaSCon Logo" style="width:80px; height:auto;">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="sponsors.html">Sponsors</a></li>
+            <li><a href="register.html" class="register-now">Register Now</a></li>
+            <li><a href="accomodation.html">Accomodation</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div>
+            <h1>Accommodation Management</h1>
+            <p>Helping participants feel at home during NaSCon 2025</p>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>Request Accommodation</h2>
+            <form id="accommodationForm">
+                <input type="text" name="participant_id" class="input-field" placeholder="Your Participant ID" required>
+                
+                <label for="accommodation">Select Accommodation:</label>
+                <select name="accommodation_id" class="input-field" id="accommodation" required>
+                    <option value="">-- Select Option --</option>
+                    <!-- Options will be loaded from database via JavaScript -->
+                </select>
+                
+                <div class="accommodation-details" id="accommodationDetails" style="display: none;">
+                    <p><strong>Address:</strong> <span id="accommodationAddress"></span></p>
+                    <p><strong>Contact:</strong> <span id="accommodationContact"></span></p>
+                    <p><strong>Email:</strong> <span id="accommodationEmail"></span></p>
+                    <p><strong>Available From:</strong> <span id="availableFrom"></span> to <span id="availableTo"></span></p>
+                </div>
+                
+                <div id="price-display" style="padding: 10px; background: #fff; border-radius: 5px; margin-bottom: 10px;">
+                    Price per person: <span id="price-value">0</span> Rs.
+                </div>
+                
+                <label for="check_in">Check-in Date:</label>
+                <input type="date" name="check_in" class="input-field" id="check_in" required>
+                
+                <label for="check_out">Check-out Date:</label>
+                <input type="date" name="check_out" class="input-field" id="check_out" required>
+                
+                <input type="number" name="num_people" class="input-field" placeholder="Number of People" min="1" required>
+                
+                <div id="total-price" style="padding: 10px; background: #fff; border-radius: 5px; margin-bottom: 10px;">
+                    Estimated Total: <span id="total-value">0</span> Rs.
+                </div>
+                
+                <div class="payment-section">
+                    <h3>Payment Information</h3>
+                    <select name="payment_method" class="input-field" required>
+                        <option value="">-- Select Payment Method --</option>
+                        <option value="JazzCash">JazzCash</option>
+                        <option value="EasyPaisa">EasyPaisa</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                    </select>
+                    <input type="text" name="transaction_reference" class="input-field" placeholder="Transaction Reference" required>
+                </div>
+                
+                <input type="submit" class="btn" value="Submit Request">
+            </form>
+        </section>
+        
+        <script>
+            // Load accommodation options
+            fetch('/api/accommodations')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('accommodation');
+                        data.data.forEach(acc => {
+                            const option = document.createElement('option');
+                            option.value = acc.accommodation_id;
+                            option.textContent = `${acc.name} (${acc.price_per_person} Rs./person)`;
+                            option.dataset.price = acc.price_per_person;
+                            option.dataset.address = acc.address;
+                            option.dataset.contact = acc.contact_phone;
+                            option.dataset.email = acc.contact_email;
+                            option.dataset.from = new Date(acc.available_from).toLocaleDateString();
+                            option.dataset.to = new Date(acc.available_to).toLocaleDateString();
+                            select.appendChild(option);
+                        });
+                    } else {
+                        console.error('Failed to load accommodations:', data.error);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            
+            // Show accommodation details when selected
+            document.getElementById('accommodation').addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                const detailsDiv = document.getElementById('accommodationDetails');
+                
+                if (selectedOption.value) {
+                    document.getElementById('accommodationAddress').textContent = selectedOption.dataset.address;
+                    document.getElementById('accommodationContact').textContent = selectedOption.dataset.contact;
+                    document.getElementById('accommodationEmail').textContent = selectedOption.dataset.email;
+                    document.getElementById('availableFrom').textContent = selectedOption.dataset.from;
+                    document.getElementById('availableTo').textContent = selectedOption.dataset.to;
+                    detailsDiv.style.display = 'block';
+                    
+                    // Update price
+                    calculatePrice();
+                } else {
+                    detailsDiv.style.display = 'none';
+                }
+            });
+            
+            // Calculate price when accommodation or people changes
+            document.getElementById('accommodation').addEventListener('change', calculatePrice);
+            document.querySelector('input[name="num_people"]').addEventListener('input', calculatePrice);
+            
+            function calculatePrice() {
+                const accommodationSelect = document.getElementById('accommodation');
+                const selectedOption = accommodationSelect.options[accommodationSelect.selectedIndex];
+                const pricePerPerson = selectedOption ? parseFloat(selectedOption.dataset.price) || 0 : 0;
+                const numPeople = parseInt(document.querySelector('input[name="num_people"]').value) || 0;
+                
+                document.getElementById('price-value').textContent = pricePerPerson;
+                document.getElementById('total-value').textContent = pricePerPerson * numPeople;
+            }
+            
+            // Handle form submission
+            document.getElementById('accommodationForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                const data = {
+                    participant_id: formData.get('participant_id'),
+                    accommodation_id: formData.get('accommodation_id'),
+                    check_in: formData.get('check_in'),
+                    check_out: formData.get('check_out'),
+                    num_people: formData.get('num_people'),
+                    payment_method: formData.get('payment_method'),
+                    transaction_reference: formData.get('transaction_reference')
+                };
+                
+                try {
+                    const response = await fetch('/api/accommodations/request', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        alert(result.message || 'Accommodation request submitted successfully!');
+                        // Optionally redirect or clear form
+                        this.reset();
+                        document.getElementById('accommodationDetails').style.display = 'none';
+                    } else {
+                        throw new Error(result.error || 'Failed to submit request');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error submitting request: ' + error.message);
+                }
+            });
+        </script>
+    </main>
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Reach Out</h3>
+                <p>We'd be glad to hear from you!</p>
+                <p>info@nascon.com.pk</p>
+                <p>051-111-128-128</p>
+                <p>For any website related query</p>
+                <p>web-support@nascon.com.pk</p>
+            </div>
+            <div class="footer-col">
+                <h3>Navigate</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="sponsors.html">Sponsors</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="https://nu.edu.pk/">FAST-NUCES Website</a></li>
+                    <li><a
+                            href="https://www.canva.com/design/DAGdeHt52Qo/amsP9ldghh8ael-7VKyn-w/view?utm_content=DAGdeHt52Qo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hdc08fbc9c3">Information
+                            Booklet</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Become a Sponsor</h3>
+                <p>To become an official sponsor for NaSCon'25, please give us some information and we will reach you
+                    out.</p>
+                <a href="sponsors.html" class="bn">Become a Sponsor</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; NaSCon 2025. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/fast.nascon/"><img src="fbk.png" alt="Facebook"></a>
+                <a href="https://www.youtube.com/@nascon5634"><img src="youtube.png" alt="Youtube"></a>
+                <a href="https://www.instagram.com/nascon_fast/"><img src="instagram.png" alt="Instagram"></a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
