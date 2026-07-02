@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Database connection flow diagram">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <style>
+      .h1 { font: 700 34px Arial, sans-serif; fill: #ffffff; }
+      .h2 { font: 400 18px Arial, sans-serif; fill: #cbd5e1; }
+      .boxTitle { font: 700 18px Arial, sans-serif; fill: #0f172a; }
+      .boxText { font: 400 14px Arial, sans-serif; fill: #334155; }
+      .arrow { stroke: #38bdf8; stroke-width: 7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .arrowLabel { font: 700 13px Arial, sans-serif; fill: #38bdf8; }
+      .pill { font: 700 12px Arial, sans-serif; fill: #e2e8f0; }
+    </style>
+  </defs>
+  <rect width="1200" height="720" rx="36" fill="url(#bg2)" />
+  <text x="70" y="90" class="h1">Database Connection Flow</text>
+  <text x="70" y="128" class="h2">Express connects to MySQL using environment-driven credentials and serves the API endpoints.</text>
+
+  <rect x="80" y="220" width="250" height="180" rx="24" fill="#f8fafc" />
+  <rect x="475" y="220" width="250" height="180" rx="24" fill="#f8fafc" />
+  <rect x="870" y="220" width="250" height="180" rx="24" fill="#f8fafc" />
+
+  <text x="120" y="264" class="boxTitle">Frontend Pages</text>
+  <text x="120" y="298" class="boxText">home, events, register,</text>
+  <text x="120" y="320" class="boxText">sponsors, reports, admin</text>
+  <rect x="120" y="338" width="158" height="30" rx="15" fill="#0f172a" />
+  <text x="140" y="358" class="pill">HTML + CSS UI</text>
+
+  <text x="510" y="264" class="boxTitle">Node.js / Express</text>
+  <text x="510" y="298" class="boxText">Routes, validation,</text>
+  <text x="510" y="320" class="boxText">transactions, reporting</text>
+  <rect x="510" y="338" width="185" height="30" rx="15" fill="#0f172a" />
+  <text x="530" y="358" class="pill">API + Business Logic</text>
+
+  <text x="920" y="264" class="boxTitle">MySQL</text>
+  <text x="920" y="298" class="boxText">Event, participant,</text>
+  <text x="920" y="320" class="boxText">sponsor, payment tables</text>
+  <rect x="920" y="338" width="135" height="30" rx="15" fill="#0f172a" />
+  <text x="940" y="358" class="pill">Persistent DB</text>
+
+  <path d="M330 310 C 385 310, 415 310, 470 310" class="arrow" />
+  <path d="M725 310 C 780 310, 810 310, 865 310" class="arrow" />
+  <polygon points="465,301 490,310 465,319" fill="#38bdf8" />
+  <polygon points="860,301 885,310 860,319" fill="#38bdf8" />
+  <text x="380" y="287" class="arrowLabel">HTTP requests</text>
+  <text x="775" y="287" class="arrowLabel">SQL queries</text>
+
+  <rect x="170" y="500" width="860" height="112" rx="22" fill="#0b1220" stroke="#334155" />
+  <text x="200" y="540" class="h2">Connection details</text>
+  <text x="200" y="572" class="h2">DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, PORT</text>
+  <text x="200" y="602" class="h2">Supports local development and cleaner deployment settings</text>
+</svg>

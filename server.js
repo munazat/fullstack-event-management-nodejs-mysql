@@ -1,13 +1,15 @@
 const express = require('express');
 const mysql = require('mysql2');
 const path = require('path');
+require('dotenv').config();
 const app = express();
 
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: '123456',
-    database: 'nascon'
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '123456',
+    database: process.env.DB_NAME || 'nascon',
+    port: Number(process.env.DB_PORT || 3306)
 });
 
 app.use((req, res, next) => {

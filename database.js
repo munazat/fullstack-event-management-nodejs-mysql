@@ -1,12 +1,14 @@
 
 var mysql = require('mysql2');
+require('dotenv').config();
 
 
 var connection = mysql.createConnection({
-    host: 'localhost',
-    database: 'nascon',
-    user: 'root',
-    password: '123456'
+    host: process.env.DB_HOST || 'localhost',
+    database: process.env.DB_NAME || 'nascon',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '123456',
+    port: Number(process.env.DB_PORT || 3306)
 });
 
 

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Website preview for the event management platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="45%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#1f2937" />
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #ffffff; }
+      .sub { font: 400 18px Arial, sans-serif; fill: #cbd5e1; }
+      .label { font: 700 16px Arial, sans-serif; fill: #0f172a; }
+      .text { font: 400 14px Arial, sans-serif; fill: #334155; }
+      .nav { font: 700 15px Arial, sans-serif; fill: #ffffff; }
+      .chip { font: 700 12px Arial, sans-serif; fill: #f8fafc; }
+    </style>
+  </defs>
+  <rect width="1200" height="720" rx="36" fill="url(#bg)" />
+  <circle cx="1030" cy="120" r="120" fill="#38bdf8" opacity="0.14" />
+  <circle cx="980" cy="560" r="180" fill="#f59e0b" opacity="0.10" />
+
+  <text x="70" y="92" class="title">Full-Stack Event Management Platform</text>
+  <text x="70" y="128" class="sub">Node.js + Express + MySQL, built to manage events, sponsors, participants, and reports.</text>
+
+  <rect x="70" y="170" width="1060" height="460" rx="28" fill="#0b1220" opacity="0.72" stroke="#334155" stroke-width="1.2" />
+  <rect x="110" y="220" width="980" height="58" rx="16" fill="#111827" stroke="#334155" />
+  <text x="145" y="256" class="nav">Home</text>
+  <text x="240" y="256" class="nav">Events</text>
+  <text x="340" y="256" class="nav">Sponsors</text>
+  <text x="470" y="256" class="nav">Register</text>
+  <text x="590" y="256" class="nav">Accommodation</text>
+  <text x="760" y="256" class="nav">Reports</text>
+  <rect x="915" y="232" width="145" height="34" rx="17" fill="#38bdf8" />
+  <text x="946" y="254" class="chip">Admin View</text>
+
+  <rect x="110" y="305" width="310" height="210" rx="22" fill="url(#card)" />
+  <rect x="440" y="305" width="310" height="210" rx="22" fill="url(#card)" />
+  <rect x="770" y="305" width="320" height="210" rx="22" fill="url(#card)" />
+
+  <text x="140" y="348" class="label">Event Registration</text>
+  <text x="140" y="380" class="text">Capacity checks</text>
+  <text x="140" y="408" class="text">Transaction-backed inserts</text>
+  <text x="140" y="436" class="text">Participant lookup by email</text>
+
+  <text x="470" y="348" class="label">Sponsor Payments</text>
+  <text x="470" y="380" class="text">Category-based pricing</text>
+  <text x="470" y="408" class="text">Status updates</text>
+  <text x="470" y="436" class="text">Financial reporting</text>
+
+  <text x="800" y="348" class="label">Accommodation Workflow</text>
+  <text x="800" y="380" class="text">Request approval flow</text>
+  <text x="800" y="408" class="text">Budget calculation</text>
+  <text x="800" y="436" class="text">Payment tracking</text>
+
+  <rect x="110" y="550" width="980" height="40" rx="12" fill="#38bdf8" opacity="0.20" />
+  <text x="140" y="576" class="sub">Static frontend served by Express, with reporting and persistence handled by MySQL.</text>
+</svg>

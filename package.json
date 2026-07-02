@@ -1,5 +1,5 @@
 {
-  "name": "nodeapp",
+  "name": "fullstack-event-management-nodejs-mysql",
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
@@ -9,9 +9,10 @@
   },
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Full-stack event management platform built with Node.js, Express, MySQL, and a static frontend.",
   "dependencies": {
     "express": "^5.1.0",
+    "dotenv": "^16.4.5",
     "mysql2": "^3.14.0"
   }
 }
